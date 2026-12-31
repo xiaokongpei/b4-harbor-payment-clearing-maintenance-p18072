@@ -1,0 +1,34 @@
+{
+  "task_id": "b4-harbor-payment-clearing-maintenance-p18072",
+  "order_id": 18072,
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "R1 Multi-Currency Clearing & Locked-FX Snapshot Refunds",
+      "depends_on": [],
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "tests": ["test_13", "test_14", "test_15", "test_16", "test_17", "test_18"]
+    },
+    {
+      "id": "M2",
+      "title": "R2 Hierarchical Multi-Party Splits & Proportional Partial Refund Clawback",
+      "depends_on": ["M1"],
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "tests": ["test_19", "test_20", "test_21", "test_22", "test_23", "test_24"]
+    },
+    {
+      "id": "M3",
+      "title": "R3 Chargeback Dispute Reserve Freeze & WON/LOST State Machine",
+      "depends_on": ["M1", "M2"],
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "tests": ["test_25", "test_26", "test_27", "test_28", "test_29", "test_30"]
+    },
+    {
+      "id": "M4",
+      "title": "R4 T+1 Cutoff Payout, Negative Carryover Protection & 3-Way Conservation Audit",
+      "depends_on": ["M2", "M3"],
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "tests": ["test_31", "test_32", "test_33", "test_34", "test_35", "test_36"]
+    }
+  ]
+}

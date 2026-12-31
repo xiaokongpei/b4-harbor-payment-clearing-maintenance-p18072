@@ -1,0 +1,21 @@
+version = "1.0"
+
+[metadata]
+author_name = "antigravity-forge"
+author_email = "antigravity-forge@clawhunt.local"
+difficulty = "expert"
+category = "continuous-maintenance-evolution"
+tags = ["payment-clearing", "multi-round-evolution", "fx-lock", "multi-party-split", "chargeback-dispute", "t1-payout-reconciliation", "double-entry-ledger", "harbor"]
+order_id = "18072"
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

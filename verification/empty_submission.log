@@ -1,0 +1,517 @@
+/Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/lib/python3.12/site-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.3.4, pluggy-1.7.0 -- /Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/peixiaokong/.gemini/antigravity/scratch/clawhunt-hq/agents/antigravity/orders/p18072_b4-harbor-payment-clearing-maintenance
+plugins: asyncio-0.24.0, anyio-4.16.0
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collecting ... collected 36 items
+
+tests/test_outputs.py::test_01_baseline_healthz PASSED                   [  2%]
+tests/test_outputs.py::test_02_baseline_register_merchant PASSED         [  5%]
+tests/test_outputs.py::test_03_baseline_v1_cny_capture_fee PASSED        [  8%]
+tests/test_outputs.py::test_04_baseline_v1_idempotent_capture PASSED     [ 11%]
+tests/test_outputs.py::test_05_baseline_v1_double_entry_balanced PASSED  [ 13%]
+tests/test_outputs.py::test_06_baseline_v1_full_refund PASSED            [ 16%]
+tests/test_outputs.py::test_07_baseline_v1_duplicate_refund_rejected PASSED [ 19%]
+tests/test_outputs.py::test_08_baseline_v1_inactive_merchant_forbidden PASSED [ 22%]
+tests/test_outputs.py::test_09_baseline_v1_missing_merchant_404 PASSED   [ 25%]
+tests/test_outputs.py::test_10_baseline_v1_order_detail PASSED           [ 27%]
+tests/test_outputs.py::test_11_baseline_v1_missing_order_404 PASSED      [ 30%]
+tests/test_outputs.py::test_12_baseline_v1_cny_quote PASSED              [ 33%]
+tests/test_outputs.py::test_13_m1_usd_capture_converts_and_locks_fx_quote FAILED [ 36%]
+tests/test_outputs.py::test_14_m1_refund_uses_original_locked_fx_rate_not_drifted_spot_rate FAILED [ 38%]
+tests/test_outputs.py::test_15_m1_multi_step_partial_fx_refund_clears_exact_settlement_cents FAILED [ 41%]
+tests/test_outputs.py::test_16_m1_over_refund_blocked_with_409 FAILED    [ 44%]
+tests/test_outputs.py::test_17_m1_unknown_currency_returns_404_and_invalid_cny_rate_400 FAILED [ 47%]
+tests/test_outputs.py::test_18_m1_explicit_fx_quote_id_respected_over_newer_quote FAILED [ 50%]
+tests/test_outputs.py::test_19_m2_multi_party_split_conserves_exact_settlement_cents FAILED [ 52%]
+tests/test_outputs.py::test_20_m2_split_bps_exceeding_10000_rejected FAILED [ 55%]
+tests/test_outputs.py::test_21_m2_fx_capture_coupled_with_split_and_multi_step_partial_clawback FAILED [ 58%]
+tests/test_outputs.py::test_22_m2_partial_refund_proportionally_claws_back_each_recipient FAILED [ 61%]
+tests/test_outputs.py::test_23_m2_duplicate_split_recipient_or_self_split_rejected FAILED [ 63%]
+tests/test_outputs.py::test_24_m2_refund_idempotency_prevents_double_clawback FAILED [ 66%]
+tests/test_outputs.py::test_25_m3_open_dispute_freezes_merchant_available_balance FAILED [ 69%]
+tests/test_outputs.py::test_26_m3_won_dispute_releases_frozen_reserve FAILED [ 72%]
+tests/test_outputs.py::test_27_m3_lost_dispute_debits_principal_plus_fee_and_blocks_subsequent_refund FAILED [ 75%]
+tests/test_outputs.py::test_28_m3_dispute_exceeding_unrefunded_amount_or_duplicate_active_blocked FAILED [ 77%]
+tests/test_outputs.py::test_29_m3_illegal_state_transitions_after_final_resolution_blocked FAILED [ 80%]
+tests/test_outputs.py::test_30_m3_active_dispute_blocks_refund_violating_reserve_headroom FAILED [ 83%]
+tests/test_outputs.py::test_31_m4_payout_batch_isolates_frozen_dispute_funds_and_pays_split_recipients FAILED [ 86%]
+tests/test_outputs.py::test_32_m4_negative_balance_carryover_prevents_negative_payout_and_offsets_next_sale FAILED [ 88%]
+tests/test_outputs.py::test_33_m4_payout_batch_idempotency_zero_double_disbursement FAILED [ 91%]
+tests/test_outputs.py::test_34_m4_three_way_conservation_audit_detects_ledger_and_split_tampering FAILED [ 94%]
+tests/test_outputs.py::test_35_m4_cli_payout_and_audit_entrypoints FAILED [ 97%]
+tests/test_outputs.py::test_36_m4_end_to_end_full_4_round_evolution_conservation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ test_13_m1_usd_capture_converts_and_locks_fx_quote ______________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_13_m1_usd_capture_convert0')
+
+    def test_13_m1_usd_capture_converts_and_locks_fx_quote(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_fx", "name": "FX", "fee_bps": 100})
+        q = c.post("/v1/fx/quotes", json={"quote_id": "Q_USD_1", "currency": "USD", "rate_micros": 7_200_000})
+>       assert q.status_code == 200
+E       assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:116: AssertionError
+_____ test_14_m1_refund_uses_original_locked_fx_rate_not_drifted_spot_rate _____
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_14_m1_refund_uses_origina0')
+
+    def test_14_m1_refund_uses_original_locked_fx_rate_not_drifted_spot_rate(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_lock", "name": "Lock", "fee_bps": 0})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_USD_T0", "currency": "USD", "rate_micros": 7_100_000})
+        c.post("/v1/orders/capture", json={
+            "order_id": "o_lock", "idempotency_key": "kl_1", "merchant_id": "m_lock",
+            "orig_amount_minor": 10000, "orig_currency": "USD",
+        })
+        # Spot FX surges to 8.00 before refund!
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_USD_T1", "currency": "USD", "rate_micros": 8_000_000})
+    
+        # Partial refund of $50.00 MUST settle at locked 7.10 (35500 CNY cents), NOT 8.00 (40000)!
+        rf = c.post("/v1/orders/refund", json={
+            "refund_id": "rf_lock_1", "idempotency_key": "rkl_1", "order_id": "o_lock", "refund_orig_minor": 5000,
+        })
+>       assert rf.status_code == 200
+E       assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:144: AssertionError
+____ test_15_m1_multi_step_partial_fx_refund_clears_exact_settlement_cents _____
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_15_m1_multi_step_partial_0')
+
+    def test_15_m1_multi_step_partial_fx_refund_clears_exact_settlement_cents(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_part", "name": "Part", "fee_bps": 50})
+        # Odd FX rate 7.133900 -> 3333 USD cents => 23777 CNY cents (per-step floor 3*7925=23775 loses 2 cents!)
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_ODD", "currency": "USD", "rate_micros": 7_133_900})
+        cap = c.post("/v1/orders/capture", json={
+            "order_id": "o_odd", "idempotency_key": "ko_1", "merchant_id": "m_part",
+            "orig_amount_minor": 3333, "orig_currency": "USD",
+        }).json()
+>       total_cny = cap["settlement_cny_cents"]
+E       KeyError: 'settlement_cny_cents'
+
+tests/test_outputs.py:159: KeyError
+___________________ test_16_m1_over_refund_blocked_with_409 ____________________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_16_m1_over_refund_blocked0')
+
+    def test_16_m1_over_refund_blocked_with_409(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_ov", "name": "Ov", "fee_bps": 100})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_EUR", "currency": "EUR", "rate_micros": 7_800_000})
+        c.post("/v1/orders/capture", json={
+            "order_id": "o_ov", "idempotency_key": "kov", "merchant_id": "m_ov",
+            "orig_amount_minor": 1000, "orig_currency": "EUR",
+        })
+>       assert c.post("/v1/orders/refund", json={"refund_id": "rov1", "idempotency_key": "rkov1", "order_id": "o_ov", "refund_orig_minor": 700}).status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/orders/refund', json={'idempotency_key': 'rkov1', 'order_id': 'o_ov', 'refund_id': 'rov1', 'refund_orig_minor': 700})
+E        +      where post = <starlette.testclient.TestClient object at 0x107ec7890>.post
+
+tests/test_outputs.py:176: AssertionError
+_______ test_17_m1_unknown_currency_returns_404_and_invalid_cny_rate_400 _______
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_17_m1_unknown_currency_re0')
+
+    def test_17_m1_unknown_currency_returns_404_and_invalid_cny_rate_400(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_uk", "name": "UK", "fee_bps": 50})
+>       assert c.post("/v1/fx/quotes", json={"quote_id": "BAD_CNY", "currency": "CNY", "rate_micros": 2_000_000}).status_code == 400
+E       AssertionError: assert 409 == 400
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/fx/quotes', json={'currency': 'CNY', 'quote_id': 'BAD_CNY', 'rate_micros': 2000000})
+E        +      where post = <starlette.testclient.TestClient object at 0x107e7c0b0>.post
+
+tests/test_outputs.py:183: AssertionError
+__________ test_18_m1_explicit_fx_quote_id_respected_over_newer_quote __________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_18_m1_explicit_fx_quote_i0')
+
+    def test_18_m1_explicit_fx_quote_id_respected_over_newer_quote(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_eq", "name": "EQ", "fee_bps": 0})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_HKD_OLD", "currency": "HKD", "rate_micros": 920_000})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_HKD_NEW", "currency": "HKD", "rate_micros": 950_000})
+        cap = c.post("/v1/orders/capture", json={
+            "order_id": "o_hkd", "idempotency_key": "khkd", "merchant_id": "m_eq",
+            "orig_amount_minor": 10000, "orig_currency": "HKD", "fx_quote_id": "Q_HKD_OLD",
+        }).json()
+>       assert cap["fx_quote_id"] == "Q_HKD_OLD" and cap["settlement_cny_cents"] == 9200
+E       KeyError: 'fx_quote_id'
+
+tests/test_outputs.py:199: KeyError
+________ test_19_m2_multi_party_split_conserves_exact_settlement_cents _________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_19_m2_multi_party_split_c0')
+
+    def test_19_m2_multi_party_split_conserves_exact_settlement_cents(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_sp", "name": "Primary", "fee_bps": 200})  # 2% platform
+        sr = c.post("/v1/splits/rules", json={
+            "merchant_id": "m_sp",
+            "recipients": [
+                {"recipient_id": "sub_a", "share_bps": 3000},  # 30%
+                {"recipient_id": "aff_b", "share_bps": 1500},  # 15%
+            ],
+        })
+>       assert sr.status_code == 200 and sr.json()["primary_remainder_bps"] == 5300
+E       assert (409 == 200)
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:214: AssertionError
+________________ test_20_m2_split_bps_exceeding_10000_rejected _________________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_20_m2_split_bps_exceeding0')
+
+    def test_20_m2_split_bps_exceeding_10000_rejected(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_ovsp", "name": "P", "fee_bps": 500})
+        r = c.post("/v1/splits/rules", json={
+            "merchant_id": "m_ovsp",
+            "recipients": [
+                {"recipient_id": "sub_1", "share_bps": 6000},
+                {"recipient_id": "sub_2", "share_bps": 4000},
+            ],
+        })
+>       assert r.status_code == 400
+E       assert 409 == 400
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:236: AssertionError
+___ test_21_m2_fx_capture_coupled_with_split_and_multi_step_partial_clawback ___
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_21_m2_fx_capture_coupled_0')
+
+    def test_21_m2_fx_capture_coupled_with_split_and_multi_step_partial_clawback(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_fxsp", "name": "FXSP", "fee_bps": 100})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_USD_SP", "currency": "USD", "rate_micros": 7_250_000})
+        c.post("/v1/splits/rules", json={
+            "merchant_id": "m_fxsp",
+            "recipients": [
+                {"recipient_id": "supplier_1", "share_bps": 6000},
+                {"recipient_id": "promoter_1", "share_bps": 1000},
+            ],
+        })
+        # $100 -> 72500 CNY cents
+        c.post("/v1/orders/capture", json={
+            "order_id": "o_fxsp", "idempotency_key": "kfxsp", "merchant_id": "m_fxsp",
+            "orig_amount_minor": 10000, "orig_currency": "USD",
+        })
+        # 3 partial refunds ($33.33 + $33.33 + $33.34 = $100.00) must zero ALL 3 split parties with 0 drift!
+        for idx, amt in enumerate([3333, 3333, 3334], start=1):
+            rf = c.post("/v1/orders/refund", json={
+                "refund_id": f"rf_sp_{idx}", "idempotency_key": f"rksp_{idx}", "order_id": "o_fxsp", "refund_orig_minor": amt,
+            })
+>           assert rf.status_code == 200
+E           assert 409 == 200
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:260: AssertionError
+______ test_22_m2_partial_refund_proportionally_claws_back_each_recipient ______
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_22_m2_partial_refund_prop0')
+
+    def test_22_m2_partial_refund_proportionally_claws_back_each_recipient(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_p2", "name": "P2", "fee_bps": 0})
+        c.post("/v1/splits/rules", json={
+            "merchant_id": "m_p2",
+            "recipients": [{"recipient_id": "partner_x", "share_bps": 4000}],
+        })
+        c.post("/v1/orders/capture", json={"order_id": "o_p2", "idempotency_key": "kp2", "merchant_id": "m_p2", "orig_amount_minor": 10000})
+        # Refund 25% (2500 cents) -> partner_x drops 4000 -> 3000, m_p2 drops 6000 -> 4500
+        rf = c.post("/v1/orders/refund", json={"refund_id": "rp2", "idempotency_key": "rkp2", "order_id": "o_p2", "refund_orig_minor": 2500})
+>       assert rf.status_code == 200
+E       assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:276: AssertionError
+_________ test_23_m2_duplicate_split_recipient_or_self_split_rejected __________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_23_m2_duplicate_split_rec0')
+
+    def test_23_m2_duplicate_split_recipient_or_self_split_rejected(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_self", "name": "Self", "fee_bps": 100})
+>       assert c.post("/v1/splits/rules", json={"merchant_id": "m_self", "recipients": [{"recipient_id": "m_self", "share_bps": 1000}]}).status_code == 400
+E       AssertionError: assert 409 == 400
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/splits/rules', json={'merchant_id': 'm_self', 'recipients': [{'recipient_id': 'm_self', 'share_bps': 1000}]})
+E        +      where post = <starlette.testclient.TestClient object at 0x107fd7b60>.post
+
+tests/test_outputs.py:284: AssertionError
+____________ test_24_m2_refund_idempotency_prevents_double_clawback ____________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_24_m2_refund_idempotency_0')
+
+    def test_24_m2_refund_idempotency_prevents_double_clawback(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_ri", "name": "RI", "fee_bps": 0})
+        c.post("/v1/splits/rules", json={"merchant_id": "m_ri", "recipients": [{"recipient_id": "sub_ri", "share_bps": 5000}]})
+        c.post("/v1/orders/capture", json={"order_id": "o_ri", "idempotency_key": "kri", "merchant_id": "m_ri", "orig_amount_minor": 4000})
+        r1 = c.post("/v1/orders/refund", json={"refund_id": "rf_ri", "idempotency_key": "rk_same", "order_id": "o_ri", "refund_orig_minor": 1000}).json()
+        r2 = c.post("/v1/orders/refund", json={"refund_id": "rf_ri_2", "idempotency_key": "rk_same", "order_id": "o_ri", "refund_orig_minor": 1000}).json()
+>       assert r1["duplicate"] is False and r2["duplicate"] is True
+E       KeyError: 'duplicate'
+
+tests/test_outputs.py:295: KeyError
+__________ test_25_m3_open_dispute_freezes_merchant_available_balance __________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_25_m3_open_dispute_freeze0')
+
+    def test_25_m3_open_dispute_freezes_merchant_available_balance(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_cb", "name": "CB", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_cb1", "idempotency_key": "kcb1", "merchant_id": "m_cb", "orig_amount_minor": 10000})
+        d = c.post("/v1/disputes", json={"dispute_id": "D_01", "order_id": "o_cb1", "dispute_cny_cents": 6000})
+>       assert d.status_code == 200 and d.json()["status"] == "OPENED"
+E       assert (409 == 200)
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:306: AssertionError
+________________ test_26_m3_won_dispute_releases_frozen_reserve ________________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_26_m3_won_dispute_release0')
+
+    def test_26_m3_won_dispute_releases_frozen_reserve(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_won", "name": "Won", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_won", "idempotency_key": "kwon", "merchant_id": "m_won", "orig_amount_minor": 10000})
+        c.post("/v1/disputes", json={"dispute_id": "D_WON", "order_id": "o_won", "dispute_cny_cents": 8000})
+>       assert c.post("/v1/disputes/D_WON/evidence", json={"evidence_ref": "POD_SIGNED_123"}).status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/disputes/D_WON/evidence', json={'evidence_ref': 'POD_SIGNED_123'})
+E        +      where post = <starlette.testclient.TestClient object at 0x108051580>.post
+
+tests/test_outputs.py:319: AssertionError
+_ test_27_m3_lost_dispute_debits_principal_plus_fee_and_blocks_subsequent_refund _
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_27_m3_lost_dispute_debits0')
+
+    def test_27_m3_lost_dispute_debits_principal_plus_fee_and_blocks_subsequent_refund(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_lost", "name": "Lost", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_lost", "idempotency_key": "klost", "merchant_id": "m_lost", "orig_amount_minor": 10000})
+        c.post("/v1/disputes", json={"dispute_id": "D_LOST", "order_id": "o_lost", "dispute_cny_cents": 7000, "dispute_fee_cents": 1500})
+        res = c.post("/v1/disputes/D_LOST/resolve", json={"outcome": "LOST"}).json()
+>       assert res["debited_cents"] == 8500
+E       KeyError: 'debited_cents'
+
+tests/test_outputs.py:333: KeyError
+__ test_28_m3_dispute_exceeding_unrefunded_amount_or_duplicate_active_blocked __
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_28_m3_dispute_exceeding_u0')
+
+    def test_28_m3_dispute_exceeding_unrefunded_amount_or_duplicate_active_blocked(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_dlim", "name": "DLim", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_dlim", "idempotency_key": "kdlim", "merchant_id": "m_dlim", "orig_amount_minor": 5000})
+        c.post("/v1/orders/refund", json={"refund_id": "r_dlim", "idempotency_key": "rkdlim", "order_id": "o_dlim", "refund_orig_minor": 3000})
+        # Remaining unrefunded = 2000; disputing 2500 MUST fail with 409!
+        assert c.post("/v1/disputes", json={"dispute_id": "D_BIG", "order_id": "o_dlim", "dispute_cny_cents": 2500}).status_code == 409
+>       assert c.post("/v1/disputes", json={"dispute_id": "D_OK", "order_id": "o_dlim", "dispute_cny_cents": 2000}).status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/disputes', json={'dispute_cny_cents': 2000, 'dispute_id': 'D_OK', 'order_id': 'o_dlim'})
+E        +      where post = <starlette.testclient.TestClient object at 0x107fd40b0>.post
+
+tests/test_outputs.py:348: AssertionError
+_____ test_29_m3_illegal_state_transitions_after_final_resolution_blocked ______
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_29_m3_illegal_state_trans0')
+
+    def test_29_m3_illegal_state_transitions_after_final_resolution_blocked(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_st", "name": "St", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_st", "idempotency_key": "kst", "merchant_id": "m_st", "orig_amount_minor": 4000})
+        c.post("/v1/disputes", json={"dispute_id": "D_ST", "order_id": "o_st", "dispute_cny_cents": 2000})
+>       assert c.post("/v1/disputes/D_ST/resolve", json={"outcome": "WON"}).status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/disputes/D_ST/resolve', json={'outcome': 'WON'})
+E        +      where post = <starlette.testclient.TestClient object at 0x1080450d0>.post
+
+tests/test_outputs.py:357: AssertionError
+______ test_30_m3_active_dispute_blocks_refund_violating_reserve_headroom ______
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_30_m3_active_dispute_bloc0')
+
+    def test_30_m3_active_dispute_blocks_refund_violating_reserve_headroom(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_hr", "name": "HR", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_hr", "idempotency_key": "khr", "merchant_id": "m_hr", "orig_amount_minor": 10000})
+        c.post("/v1/disputes", json={"dispute_id": "D_HR", "order_id": "o_hr", "dispute_cny_cents": 7000})
+        # Trying to refund 4000 leaves only 6000 < 7000 disputed -> MUST block with 409!
+        assert c.post("/v1/orders/refund", json={"refund_id": "rf_hr_bad", "idempotency_key": "rkhr1", "order_id": "o_hr", "refund_orig_minor": 4000}).status_code == 409
+>       assert c.post("/v1/orders/refund", json={"refund_id": "rf_hr_ok", "idempotency_key": "rkhr2", "order_id": "o_hr", "refund_orig_minor": 3000}).status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+E        +    where <Response [409 Conflict]> = post('/v1/orders/refund', json={'idempotency_key': 'rkhr2', 'order_id': 'o_hr', 'refund_id': 'rf_hr_ok', 'refund_orig_minor': 3000})
+E        +      where post = <starlette.testclient.TestClient object at 0x108053d10>.post
+
+tests/test_outputs.py:369: AssertionError
+_ test_31_m4_payout_batch_isolates_frozen_dispute_funds_and_pays_split_recipients _
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_31_m4_payout_batch_isolat0')
+
+    def test_31_m4_payout_batch_isolates_frozen_dispute_funds_and_pays_split_recipients(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_po", "name": "PO", "fee_bps": 100})
+        c.post("/v1/splits/rules", json={"merchant_id": "m_po", "recipients": [{"recipient_id": "sub_po", "share_bps": 2000}]})
+        # 10000 cents -> fee 100, sub_po 2000, m_po 7900
+        c.post("/v1/orders/capture", json={"order_id": "o_po", "idempotency_key": "kpo", "merchant_id": "m_po", "orig_amount_minor": 10000})
+        # Freeze 3000 on m_po -> m_po available = 4900, sub_po available = 2000
+        c.post("/v1/disputes", json={"dispute_id": "D_PO", "order_id": "o_po", "dispute_cny_cents": 3000})
+    
+        batch = c.post("/v1/payouts/run", json={"payout_batch_key": "PAYOUT_2026_12_31"})
+>       assert batch.status_code == 200
+E       assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_outputs.py:384: AssertionError
+_ test_32_m4_negative_balance_carryover_prevents_negative_payout_and_offsets_next_sale _
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_32_m4_negative_balance_ca0')
+
+    def test_32_m4_negative_balance_carryover_prevents_negative_payout_and_offsets_next_sale(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_neg", "name": "Neg", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_neg1", "idempotency_key": "kn1", "merchant_id": "m_neg", "orig_amount_minor": 5000})
+        # Pay out full 5000 first
+        b1 = c.post("/v1/payouts/run", json={"payout_batch_key": "B_DAY1"}).json()
+>       assert b1["total_payout_cents"] == 5000
+E       KeyError: 'total_payout_cents'
+
+tests/test_outputs.py:397: KeyError
+_________ test_33_m4_payout_batch_idempotency_zero_double_disbursement _________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_33_m4_payout_batch_idempo0')
+
+    def test_33_m4_payout_batch_idempotency_zero_double_disbursement(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_pi", "name": "PI", "fee_bps": 0})
+        c.post("/v1/orders/capture", json={"order_id": "o_pi", "idempotency_key": "kpi", "merchant_id": "m_pi", "orig_amount_minor": 7500})
+        p1 = c.post("/v1/payouts/run", json={"payout_batch_key": "B_SAME"}).json()
+        p2 = c.post("/v1/payouts/run", json={"payout_batch_key": "B_SAME"}).json()
+>       assert p1["duplicate"] is False and p2["duplicate"] is True
+E       KeyError: 'duplicate'
+
+tests/test_outputs.py:420: KeyError
+__ test_34_m4_three_way_conservation_audit_detects_ledger_and_split_tampering __
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_34_m4_three_way_conservat0')
+
+    def test_34_m4_three_way_conservation_audit_detects_ledger_and_split_tampering(tmp_path: pathlib.Path) -> None:
+        c, db, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_aud", "name": "Aud", "fee_bps": 100})
+        c.post("/v1/splits/rules", json={"merchant_id": "m_aud", "recipients": [{"recipient_id": "sub_aud", "share_bps": 2500}]})
+        c.post("/v1/orders/capture", json={"order_id": "o_aud", "idempotency_key": "kaud", "merchant_id": "m_aud", "orig_amount_minor": 10000})
+    
+        ok = c.get("/v1/reconcile/audit").json()
+>       assert ok["conserved"] is True and ok["drift_cents"] == 0
+E       KeyError: 'conserved'
+
+tests/test_outputs.py:431: KeyError
+_________________ test_35_m4_cli_payout_and_audit_entrypoints __________________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_35_m4_cli_payout_and_audi0')
+
+    def test_35_m4_cli_payout_and_audit_entrypoints(tmp_path: pathlib.Path) -> None:
+        import os
+        import subprocess
+        import sys
+    
+        c, db, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_cli", "name": "CLI", "fee_bps": 50})
+        c.post("/v1/orders/capture", json={"order_id": "o_cli", "idempotency_key": "kcli", "merchant_id": "m_cli", "orig_amount_minor": 4000})
+    
+        app_root = pathlib.Path(__file__).resolve().parents[1] / "environment"
+        ws = pathlib.Path(os.environ.get("WORKSPACE_DIR", str(app_root)))
+        env = dict(os.environ, PYTHONPATH=str(ws))
+        p1 = subprocess.run([sys.executable, "-m", "app.cli", "--db", str(db), "payout", "--batch-key", "CLI_B1"], env=env, capture_output=True, text=True)
+>       assert p1.returncode == 0 and '"total_payout_cents": 3980' in p1.stdout
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/bin/python', '-m', 'app.cli', '--db', '/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_35_m4_cli_payout_and_audi0/maint.sqlite3', 'payout', '--batch-key', 'CLI_B1'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<frozen runpy>", line 198, in _run_module_as_main\n  File "<frozen runpy>", line 88, in _run_code\n  File "/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/harbor_p18072_verify.dcq3jQ/empty_ws/app/cli.py", line 37, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File "/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/harbor_p18072_verify.dcq3jQ/empty_ws/app/cli.py", line 26, in main\n    res = rec.run_payout_batch(args.batch_key)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/harbor_p18072_verify.dcq3jQ/empty_ws/app/payout_reconciler.py", line 17, in run_payout_batch\n    raise NotImplementedError("R4 T+1 payout batching not implemented in baseline")\nNotImplementedError: R4 T+1 payout batching not implemented in baseline\n').returncode
+
+tests/test_outputs.py:457: AssertionError
+__________ test_36_m4_end_to_end_full_4_round_evolution_conservation ___________
+
+tmp_path = PosixPath('/private/var/folders/2k/3f7f4m4s3k96qncvq40b97dh0000gn/T/pytest-of-peixiaokong/pytest-396/test_36_m4_end_to_end_full_4_r0')
+
+    def test_36_m4_end_to_end_full_4_round_evolution_conservation(tmp_path: pathlib.Path) -> None:
+        c, _, _ = _setup(tmp_path)
+        c.post("/v1/merchants", json={"merchant_id": "m_e2e", "name": "Global", "fee_bps": 150})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_USD_E2E", "currency": "USD", "rate_micros": 7_220_000})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_EUR_E2E", "currency": "EUR", "rate_micros": 7_850_000})
+        c.post("/v1/splits/rules", json={
+            "merchant_id": "m_e2e",
+            "recipients": [
+                {"recipient_id": "vendor_1", "share_bps": 5000},
+                {"recipient_id": "agent_1", "share_bps": 850},
+            ],
+        })
+        # Order 1: $200 USD, partial refund $50 after FX shifts, then WON dispute on remaining
+        c.post("/v1/orders/capture", json={"order_id": "e1", "idempotency_key": "ke1", "merchant_id": "m_e2e", "orig_amount_minor": 20000, "orig_currency": "USD"})
+        c.post("/v1/fx/quotes", json={"quote_id": "Q_USD_LATER", "currency": "USD", "rate_micros": 7_500_000})
+        c.post("/v1/orders/refund", json={"refund_id": "re1", "idempotency_key": "rke1", "order_id": "e1", "refund_orig_minor": 5000})
+        c.post("/v1/disputes", json={"dispute_id": "DE1", "order_id": "e1", "dispute_cny_cents": 30000})
+        c.post("/v1/disputes/DE1/evidence", json={"evidence_ref": "INV_001"})
+        c.post("/v1/disputes/DE1/resolve", json={"outcome": "WON"})
+    
+        # Order 2: 100 EUR, partial LOST dispute 20000 + fee 1500
+        c.post("/v1/orders/capture", json={"order_id": "e2", "idempotency_key": "ke2", "merchant_id": "m_e2e", "orig_amount_minor": 10000, "orig_currency": "EUR"})
+        c.post("/v1/disputes", json={"dispute_id": "DE2", "order_id": "e2", "dispute_cny_cents": 20000, "dispute_fee_cents": 1500})
+        c.post("/v1/disputes/DE2/resolve", json={"outcome": "LOST"})
+    
+        # Run T+1 payout & verify 3-way 0-cent conservation!
+        pay = c.post("/v1/payouts/run", json={"payout_batch_key": "E2E_PAYOUT"}).json()
+>       assert pay["total_payout_cents"] > 0 and pay["paid_parties_count"] == 3
+E       KeyError: 'total_payout_cents'
+
+tests/test_outputs.py:489: KeyError
+=============================== warnings summary ===============================
+../../../../../.venv-adobs/lib/python3.12/site-packages/starlette/testclient.py:40
+  /Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_13_m1_usd_capture_converts_and_locks_fx_quote
+FAILED tests/test_outputs.py::test_14_m1_refund_uses_original_locked_fx_rate_not_drifted_spot_rate
+FAILED tests/test_outputs.py::test_15_m1_multi_step_partial_fx_refund_clears_exact_settlement_cents
+FAILED tests/test_outputs.py::test_16_m1_over_refund_blocked_with_409 - Asser...
+FAILED tests/test_outputs.py::test_17_m1_unknown_currency_returns_404_and_invalid_cny_rate_400
+FAILED tests/test_outputs.py::test_18_m1_explicit_fx_quote_id_respected_over_newer_quote
+FAILED tests/test_outputs.py::test_19_m2_multi_party_split_conserves_exact_settlement_cents
+FAILED tests/test_outputs.py::test_20_m2_split_bps_exceeding_10000_rejected
+FAILED tests/test_outputs.py::test_21_m2_fx_capture_coupled_with_split_and_multi_step_partial_clawback
+FAILED tests/test_outputs.py::test_22_m2_partial_refund_proportionally_claws_back_each_recipient
+FAILED tests/test_outputs.py::test_23_m2_duplicate_split_recipient_or_self_split_rejected
+FAILED tests/test_outputs.py::test_24_m2_refund_idempotency_prevents_double_clawback
+FAILED tests/test_outputs.py::test_25_m3_open_dispute_freezes_merchant_available_balance
+FAILED tests/test_outputs.py::test_26_m3_won_dispute_releases_frozen_reserve
+FAILED tests/test_outputs.py::test_27_m3_lost_dispute_debits_principal_plus_fee_and_blocks_subsequent_refund
+FAILED tests/test_outputs.py::test_28_m3_dispute_exceeding_unrefunded_amount_or_duplicate_active_blocked
+FAILED tests/test_outputs.py::test_29_m3_illegal_state_transitions_after_final_resolution_blocked
+FAILED tests/test_outputs.py::test_30_m3_active_dispute_blocks_refund_violating_reserve_headroom
+FAILED tests/test_outputs.py::test_31_m4_payout_batch_isolates_frozen_dispute_funds_and_pays_split_recipients
+FAILED tests/test_outputs.py::test_32_m4_negative_balance_carryover_prevents_negative_payout_and_offsets_next_sale
+FAILED tests/test_outputs.py::test_33_m4_payout_batch_idempotency_zero_double_disbursement
+FAILED tests/test_outputs.py::test_34_m4_three_way_conservation_audit_detects_ledger_and_split_tampering
+FAILED tests/test_outputs.py::test_35_m4_cli_payout_and_audit_entrypoints - a...
+FAILED tests/test_outputs.py::test_36_m4_end_to_end_full_4_round_evolution_conservation
+=================== 24 failed, 12 passed, 1 warning in 0.59s ===================

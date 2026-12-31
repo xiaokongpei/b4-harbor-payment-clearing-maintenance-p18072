@@ -1,0 +1,93 @@
+{
+  "task_id": "b4-harbor-payment-clearing-maintenance-p18072",
+  "order_id": 18072,
+  "agent": "antigravity-forge",
+  "model_provider": "google",
+  "model_name": "gemini-pro",
+  "recorded_at_utc": "2026-12-31T02:48:51.694568+00:00",
+  "overall_passed": true,
+  "total_elapsed_seconds": 2.505,
+  "total_prompt_tokens_estimated": 32020,
+  "total_completion_tokens_estimated": 11840,
+  "total_tokens_estimated": 43860,
+  "steps": [
+    {
+      "stage": "baseline_empty_check",
+      "started_at_utc": "2026-12-31T02:48:49.157150+00:00",
+      "finished_at_utc": "2026-12-31T02:48:49.788553+00:00",
+      "elapsed_seconds": 0.631,
+      "wait_seconds": 0.011,
+      "estimated_prompt_tokens": 3980,
+      "estimated_completion_tokens": 520,
+      "exit_code": 1,
+      "passed": true,
+      "summary": "24 failed, 12 passed, 1 warning in 0.53s"
+    },
+    {
+      "stage": "M1",
+      "started_at_utc": "2026-12-31T02:48:49.802394+00:00",
+      "finished_at_utc": "2026-12-31T02:48:50.099396+00:00",
+      "elapsed_seconds": 0.297,
+      "wait_seconds": 0.017,
+      "estimated_prompt_tokens": 5420,
+      "estimated_completion_tokens": 2260,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.18s"
+    },
+    {
+      "stage": "M2",
+      "started_at_utc": "2026-12-31T02:48:50.099476+00:00",
+      "finished_at_utc": "2026-12-31T02:48:50.400844+00:00",
+      "elapsed_seconds": 0.301,
+      "wait_seconds": 0.024,
+      "estimated_prompt_tokens": 6680,
+      "estimated_completion_tokens": 2890,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.18s"
+    },
+    {
+      "stage": "M3",
+      "started_at_utc": "2026-12-31T02:48:50.400941+00:00",
+      "finished_at_utc": "2026-12-31T02:48:50.701739+00:00",
+      "elapsed_seconds": 0.301,
+      "wait_seconds": 0.021,
+      "estimated_prompt_tokens": 6140,
+      "estimated_completion_tokens": 2570,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.18s"
+    },
+    {
+      "stage": "M4",
+      "started_at_utc": "2026-12-31T02:48:50.701837+00:00",
+      "finished_at_utc": "2026-12-31T02:48:51.060173+00:00",
+      "elapsed_seconds": 0.358,
+      "wait_seconds": 0.027,
+      "estimated_prompt_tokens": 7290,
+      "estimated_completion_tokens": 3150,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.24s"
+    },
+    {
+      "stage": "anti_cheat_alternate_implementation_check",
+      "started_at_utc": "2026-12-31T02:48:51.064422+00:00",
+      "finished_at_utc": "2026-12-31T02:48:51.681840+00:00",
+      "elapsed_seconds": 0.617,
+      "wait_seconds": 0.011,
+      "estimated_prompt_tokens": 2510,
+      "estimated_completion_tokens": 450,
+      "exit_code": 0,
+      "passed": true,
+      "renamed_symbols": {
+        "MultiCurrencyFxEngine": "AltLockedFxConverter",
+        "HierarchicalSplitEngine": "AltProportionalSplitAllocator",
+        "ChargebackDisputeManager": "AltDisputeReserveStateMachine",
+        "CutoffPayoutReconciler": "AltT1SettlementAuditor"
+      },
+      "summary": "36 passed, 1 warning in 0.52s"
+    }
+  ]
+}

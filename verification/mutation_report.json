@@ -1,0 +1,175 @@
+{
+  "task_id": "b4-harbor-payment-clearing-maintenance-p18072",
+  "order_id": 18072,
+  "total_mutants": 18,
+  "detected_mutants": 18,
+  "missed_mutants": 0,
+  "detection_rate": 1.0,
+  "threshold": 0.9,
+  "passed": true,
+  "elapsed_seconds": 4.531,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "milestone": "M1",
+      "file": "app/split_engine.py",
+      "description": "Refund uses drifted current FX rate instead of locked_rate_micros causing FX arbitrage loss",
+      "targeted_tests": "test_14",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-02",
+      "milestone": "M1",
+      "file": "app/fx_engine.py",
+      "description": "FX registry permits non-unit rate_micros for base settlement currency CNY",
+      "targeted_tests": "test_17",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-03",
+      "milestone": "M1",
+      "file": "app/split_engine.py",
+      "description": "Multi-step partial FX refund uses naive per-step floor truncation losing rounding dust cents",
+      "targeted_tests": "test_15",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-04",
+      "milestone": "M1",
+      "file": "app/split_engine.py",
+      "description": "Over-refund validation bypassed allowing refund above remaining original amount",
+      "targeted_tests": "test_16",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-05",
+      "milestone": "M1",
+      "file": "app/split_engine.py",
+      "description": "Explicit fx_quote_id ignored in favor of latest spot quote",
+      "targeted_tests": "test_18",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-06",
+      "milestone": "M2",
+      "file": "app/split_engine.py",
+      "description": "Split rule validation permits platform fee + split bps > 10000",
+      "targeted_tests": "test_20",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-07",
+      "milestone": "M2",
+      "file": "app/split_engine.py",
+      "description": "Primary merchant remainder calculation drops 1 cent breaking split cent conservation",
+      "targeted_tests": "test_19",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-08",
+      "milestone": "M2",
+      "file": "app/split_engine.py",
+      "description": "Partial refund skips proportional clawback on non-primary split recipients",
+      "targeted_tests": "test_21 or test_22",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-09",
+      "milestone": "M2",
+      "file": "app/split_engine.py",
+      "description": "Split rule validator allows primary merchant to list itself as sub-recipient",
+      "targeted_tests": "test_23",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-10",
+      "milestone": "M3",
+      "file": "app/dispute_engine.py",
+      "description": "Dispute open skips unrefunded settlement cap check allowing over-dispute freeze",
+      "targeted_tests": "test_28",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-11",
+      "milestone": "M3",
+      "file": "app/dispute_engine.py",
+      "description": "Duplicate active dispute check bypassed permitting double freeze on same order",
+      "targeted_tests": "test_28",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-12",
+      "milestone": "M3",
+      "file": "app/dispute_engine.py",
+      "description": "LOST dispute omits dispute_fee_cents debit losing platform fee recovery",
+      "targeted_tests": "test_27",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-13",
+      "milestone": "M3",
+      "file": "app/split_engine.py",
+      "description": "Refund allows refunding an order that already lost a chargeback dispute",
+      "targeted_tests": "test_27",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-14",
+      "milestone": "M3",
+      "file": "app/dispute_engine.py",
+      "description": "Finalized dispute permits illegal re-resolution from WON to LOST",
+      "targeted_tests": "test_29",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-15",
+      "milestone": "M3",
+      "file": "app/split_engine.py",
+      "description": "Refund ignores active dispute reserve headroom",
+      "targeted_tests": "test_30",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-16",
+      "milestone": "M4",
+      "file": "app/payout_reconciler.py",
+      "description": "Payout batch fails to subtract frozen dispute cents disbursing held reserves",
+      "targeted_tests": "test_31",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-17",
+      "milestone": "M4",
+      "file": "app/payout_reconciler.py",
+      "description": "Payout batch ignores idempotent payout_batch_key paying parties twice",
+      "targeted_tests": "test_33",
+      "exit_code": 1,
+      "detected": true
+    },
+    {
+      "id": "MUT-18",
+      "milestone": "M4",
+      "file": "app/payout_reconciler.py",
+      "description": "3-way conservation audit ignores order split drift masking tampered allocations",
+      "targeted_tests": "test_34",
+      "exit_code": 1,
+      "detected": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/lib/python3.12/site-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-8.3.4, pluggy-1.7.0 -- /Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/peixiaokong/.gemini/antigravity/scratch/clawhunt-hq/agents/antigravity/orders/p18072_b4-harbor-payment-clearing-maintenance
+plugins: asyncio-0.24.0, anyio-4.16.0
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collecting ... collected 36 items
+
+tests/test_outputs.py::test_01_baseline_healthz PASSED                   [  2%]
+tests/test_outputs.py::test_02_baseline_register_merchant PASSED         [  5%]
+tests/test_outputs.py::test_03_baseline_v1_cny_capture_fee PASSED        [  8%]
+tests/test_outputs.py::test_04_baseline_v1_idempotent_capture PASSED     [ 11%]
+tests/test_outputs.py::test_05_baseline_v1_double_entry_balanced PASSED  [ 13%]
+tests/test_outputs.py::test_06_baseline_v1_full_refund PASSED            [ 16%]
+tests/test_outputs.py::test_07_baseline_v1_duplicate_refund_rejected PASSED [ 19%]
+tests/test_outputs.py::test_08_baseline_v1_inactive_merchant_forbidden PASSED [ 22%]
+tests/test_outputs.py::test_09_baseline_v1_missing_merchant_404 PASSED   [ 25%]
+tests/test_outputs.py::test_10_baseline_v1_order_detail PASSED           [ 27%]
+tests/test_outputs.py::test_11_baseline_v1_missing_order_404 PASSED      [ 30%]
+tests/test_outputs.py::test_12_baseline_v1_cny_quote PASSED              [ 33%]
+tests/test_outputs.py::test_13_m1_usd_capture_converts_and_locks_fx_quote PASSED [ 36%]
+tests/test_outputs.py::test_14_m1_refund_uses_original_locked_fx_rate_not_drifted_spot_rate PASSED [ 38%]
+tests/test_outputs.py::test_15_m1_multi_step_partial_fx_refund_clears_exact_settlement_cents PASSED [ 41%]
+tests/test_outputs.py::test_16_m1_over_refund_blocked_with_409 PASSED    [ 44%]
+tests/test_outputs.py::test_17_m1_unknown_currency_returns_404_and_invalid_cny_rate_400 PASSED [ 47%]
+tests/test_outputs.py::test_18_m1_explicit_fx_quote_id_respected_over_newer_quote PASSED [ 50%]
+tests/test_outputs.py::test_19_m2_multi_party_split_conserves_exact_settlement_cents PASSED [ 52%]
+tests/test_outputs.py::test_20_m2_split_bps_exceeding_10000_rejected PASSED [ 55%]
+tests/test_outputs.py::test_21_m2_fx_capture_coupled_with_split_and_multi_step_partial_clawback PASSED [ 58%]
+tests/test_outputs.py::test_22_m2_partial_refund_proportionally_claws_back_each_recipient PASSED [ 61%]
+tests/test_outputs.py::test_23_m2_duplicate_split_recipient_or_self_split_rejected PASSED [ 63%]
+tests/test_outputs.py::test_24_m2_refund_idempotency_prevents_double_clawback PASSED [ 66%]
+tests/test_outputs.py::test_25_m3_open_dispute_freezes_merchant_available_balance PASSED [ 69%]
+tests/test_outputs.py::test_26_m3_won_dispute_releases_frozen_reserve PASSED [ 72%]
+tests/test_outputs.py::test_27_m3_lost_dispute_debits_principal_plus_fee_and_blocks_subsequent_refund PASSED [ 75%]
+tests/test_outputs.py::test_28_m3_dispute_exceeding_unrefunded_amount_or_duplicate_active_blocked PASSED [ 77%]
+tests/test_outputs.py::test_29_m3_illegal_state_transitions_after_final_resolution_blocked PASSED [ 80%]
+tests/test_outputs.py::test_30_m3_active_dispute_blocks_refund_violating_reserve_headroom PASSED [ 83%]
+tests/test_outputs.py::test_31_m4_payout_batch_isolates_frozen_dispute_funds_and_pays_split_recipients PASSED [ 86%]
+tests/test_outputs.py::test_32_m4_negative_balance_carryover_prevents_negative_payout_and_offsets_next_sale PASSED [ 88%]
+tests/test_outputs.py::test_33_m4_payout_batch_idempotency_zero_double_disbursement PASSED [ 91%]
+tests/test_outputs.py::test_34_m4_three_way_conservation_audit_detects_ledger_and_split_tampering PASSED [ 94%]
+tests/test_outputs.py::test_35_m4_cli_payout_and_audit_entrypoints PASSED [ 97%]
+tests/test_outputs.py::test_36_m4_end_to_end_full_4_round_evolution_conservation PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../.venv-adobs/lib/python3.12/site-packages/starlette/testclient.py:40
+  /Users/peixiaokong/.gemini/antigravity/scratch/.venv-adobs/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/peixiaokong/.gemini/antigravity/scratch/clawhunt-hq/agents/antigravity/orders/p18072_b4-harbor-payment-clearing-maintenance/verification/junit_oracle.xml -
+======================== 36 passed, 1 warning in 0.52s =========================

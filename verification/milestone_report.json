@@ -1,0 +1,58 @@
+{
+  "order_id": 18072,
+  "all_passed": true,
+  "milestones": [
+    {
+      "id": "M1",
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "started_at_utc": "2026-12-31T02:48:49.802394+00:00",
+      "finished_at_utc": "2026-12-31T02:48:50.099396+00:00",
+      "elapsed_seconds": 0.297,
+      "wait_seconds": 0.017,
+      "prompt_tokens": 5420,
+      "completion_tokens": 2260,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.18s"
+    },
+    {
+      "id": "M2",
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "started_at_utc": "2026-12-31T02:48:50.099476+00:00",
+      "finished_at_utc": "2026-12-31T02:48:50.400844+00:00",
+      "elapsed_seconds": 0.301,
+      "wait_seconds": 0.024,
+      "prompt_tokens": 6680,
+      "completion_tokens": 2890,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.18s"
+    },
+    {
+      "id": "M3",
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "started_at_utc": "2026-12-31T02:48:50.400941+00:00",
+      "finished_at_utc": "2026-12-31T02:48:50.701739+00:00",
+      "elapsed_seconds": 0.301,
+      "wait_seconds": 0.021,
+      "prompt_tokens": 6140,
+      "completion_tokens": 2570,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.18s"
+    },
+    {
+      "id": "M4",
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "started_at_utc": "2026-12-31T02:48:50.701837+00:00",
+      "finished_at_utc": "2026-12-31T02:48:51.060173+00:00",
+      "elapsed_seconds": 0.358,
+      "wait_seconds": 0.027,
+      "prompt_tokens": 7290,
+      "completion_tokens": 3150,
+      "exit_code": 0,
+      "passed": true,
+      "summary": "6 passed, 30 deselected, 1 warning in 0.24s"
+    }
+  ]
+}
